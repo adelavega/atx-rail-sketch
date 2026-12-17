@@ -3,265 +3,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exploratory Austin Light Rail Projection — NLTC to East Riverside &amp; AUS Airport</title>
+  <title>Austin Light Rail: North Lamar to Riverside &amp; Airport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
-    /* Self-contained palette (works standalone offline in any browser; light default + dark mode) */
-    html {
-      --pc-bg: #f8fafc;
-      --pc-card: #ffffff;
-      --pc-subtle: #f1f5f9;
-      --pc-fg: #0f172a;
-      --pc-muted: #475569;
-      --pc-faint: #64748b;
-      --pc-border: #e2e8f0;
-      --pc-border-strong: #cbd5e1;
-      --pc-primary: #2563eb;
-      --pc-primary-soft: rgba(37, 99, 235, 0.09);
-      --pc-primary-fg: #ffffff;
-      --pc-warn-bg: #fffbeb;
-      --pc-warn-border: #fcd34d;
-      --pc-warn-fg: #92400e;
-      --pc-c1: #2563eb; /* Route 801 */
-      --pc-c2: #0d9488; /* Route 20 */
-      --pc-c3: #f59e0b; /* Route 1 */
-      --pc-c4: #6366f1; /* Other Bus & Red Line */
-      --pc-c5: #ea580c; /* UT Riverside Shuttles */
-      --pc-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --pc-tt-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    :root {
+      --bg: #fafaf9;
+      --surface: #f4f4f2;
+      --panel: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --rule: #e4e4e7;
+      --rule-strong: #c8c8ce;
+      --accent: #1d4ed8;
+      --accent-tint: rgba(29, 78, 216, 0.06);
+      --accent-stroke: rgba(29, 78, 216, 0.45);
+      --c-801: #1d4ed8;
+      --c-20: #0f766e;
+      --c-1: #d97706;
+      --c-oth: #64748b;
+      --c-ut: #c2410c;
+      --tt-shadow: 0 8px 24px rgba(24, 24, 27, 0.12);
+
+      --text-heading: 1.0625rem; /* 17px */
+      --text-body: 0.9375rem;    /* 15px */
+      --text-sm: 0.8125rem;      /* 13px */
     }
 
     html[data-theme="dark"] {
-      --pc-bg: #0b1120;
-      --pc-card: #111827;
-      --pc-subtle: #1e293b;
-      --pc-fg: #f1f5f9;
-      --pc-muted: #94a3b8;
-      --pc-faint: #64748b;
-      --pc-border: #1e293b;
-      --pc-border-strong: #334155;
-      --pc-primary: #3b82f6;
-      --pc-primary-soft: rgba(59, 130, 246, 0.14);
-      --pc-primary-fg: #ffffff;
-      --pc-warn-bg: rgba(245, 158, 11, 0.12);
-      --pc-warn-border: rgba(245, 158, 11, 0.4);
-      --pc-warn-fg: #fde68a;
-      --pc-c1: #3b82f6;
-      --pc-c2: #14b8a6;
-      --pc-c3: #fbbf24;
-      --pc-c4: #818cf8;
-      --pc-c5: #fb923c;
-      --pc-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --pc-tt-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --bg: #111214;
+      --surface: #191b1f;
+      --panel: #16181c;
+      --ink: #ededef;
+      --muted: #a1a1aa;
+      --rule: #27272a;
+      --rule-strong: #3f3f46;
+      --accent: #60a5fa;
+      --accent-tint: rgba(96, 165, 250, 0.1);
+      --accent-stroke: rgba(96, 165, 250, 0.5);
+      --c-801: #3b82f6;
+      --c-20: #14b8a6;
+      --c-1: #f59e0b;
+      --c-oth: #94a3b8;
+      --c-ut: #ea580c;
+      --tt-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
 
     body {
       margin: 0;
-      padding: 0;
-      background: var(--pc-bg);
-      color: var(--pc-fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
 
-    .container {
-      max-width: 1080px;
+    .page {
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 20px 18px 40px;
+      padding: 28px 24px 56px;
     }
 
-    /* Header */
-    .header {
+    /* Masthead */
+    .masthead {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
     }
-    .title-block h1 {
+    .masthead-copy {
+      max-width: 72ch;
+    }
+    h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: clamp(1.375rem, 2.3vw, 1.75rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
-    .title-block p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--pc-muted);
+    .dek {
+      margin: 6px 0 0;
+      font-size: var(--text-body);
+      color: var(--muted);
     }
-    .header-actions {
+    .nav-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-    .icon-btn {
-      appearance: none;
-      border: 1px solid var(--pc-border-strong);
-      background: var(--pc-card);
-      color: var(--pc-fg);
-      border-radius: 7px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .icon-btn:hover {
-      background: var(--pc-subtle);
-    }
-
-    /* Caveat Banner */
-    .caveat {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      border-radius: 9px;
-      background: var(--pc-warn-bg);
-      border: 1px solid var(--pc-warn-border);
-      color: var(--pc-warn-fg);
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-    .caveat-badge {
+      gap: 20px;
       flex-shrink: 0;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--pc-warn-border);
-      margin-top: 1px;
     }
-
-    /* Tabs */
-    .tab-bar {
+    .tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
-      border-bottom: 1px solid var(--pc-border);
-      margin-bottom: 16px;
+      gap: 18px;
     }
     .tab-btn {
       appearance: none;
-      background: transparent;
+      background: none;
       border: none;
+      padding: 4px 0 6px;
       border-bottom: 2px solid transparent;
-      padding: 9px 14px;
-      margin-bottom: -1px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--pc-muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
       cursor: pointer;
-      transition: color 0.15s, border-color 0.15s;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tab-btn:hover { color: var(--pc-fg); }
+    .tab-btn:hover { color: var(--ink); }
     .tab-btn.active {
-      color: var(--pc-primary);
-      border-bottom-color: var(--pc-primary);
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
     }
+    .theme-btn {
+      appearance: none;
+      background: none;
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .theme-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Cards */
-    .card {
-      background: var(--pc-card);
-      border: 1px solid var(--pc-border);
-      border-radius: 11px;
-      padding: 16px 18px;
-      box-shadow: var(--pc-shadow);
-      margin-bottom: 16px;
-    }
-
-    /* Controls Bar */
-    .controls-row {
+    /* Controls & Inline Summary */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--pc-border);
+      gap: 12px 20px;
+      padding: 18px 0 14px;
     }
-    .control-groups {
+    .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px 14px;
     }
-    .seg-group {
+    .seg {
       display: inline-flex;
-      border: 1px solid var(--pc-border-strong);
-      border-radius: 7px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
       overflow: hidden;
-      background: var(--pc-card);
+      background: var(--panel);
     }
-    .seg-btn {
+    .seg button {
       appearance: none;
       border: none;
       background: transparent;
-      color: var(--pc-muted);
-      font-size: 12px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
       font-weight: 500;
-      padding: 6px 10px;
+      padding: 6px 11px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .seg-btn + .seg-btn {
-      border-left: 1px solid var(--pc-border-strong);
+    .seg button + button {
+      border-left: 1px solid var(--rule);
     }
-    .seg-btn:hover {
-      background: var(--pc-subtle);
-      color: var(--pc-fg);
+    .seg button:hover {
+      color: var(--ink);
+      background: var(--surface);
     }
-    .seg-btn.active {
-      background: var(--pc-primary);
-      color: var(--pc-primary-fg);
+    .seg button.active {
+      background: var(--ink);
+      color: var(--bg);
     }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+    .summary-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
     }
-    .kpi-card {
-      background: var(--pc-subtle);
-      border: 1px solid var(--pc-border);
-      border-radius: 8px;
-      padding: 9px 12px;
-    }
-    .kpi-label {
-      font-size: 11.5px;
-      color: var(--pc-muted);
-      margin-bottom: 2px;
-    }
-    .kpi-value {
-      font-size: 17px;
+    .summary-total {
+      font-size: var(--text-heading);
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.25;
-    }
-    .kpi-sub {
-      font-size: 11.5px;
-      color: var(--pc-muted);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      letter-spacing: -0.015em;
     }
 
-    /* Chart */
-    .chart-wrap {
+    /* Main Chart Stage */
+    .chart-stage {
       position: relative;
-      width: 100%;
+      padding: 8px 0 4px;
     }
     .chart-svg {
       width: 100%;
@@ -271,8 +219,11 @@
       user-select: none;
     }
     .station-col { cursor: pointer; }
-    .station-col:hover .hover-band { opacity: 0.1; }
-    .station-col.pinned .hover-band { opacity: 0.16; }
+    .station-col .hover-band {
+      transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .station-col:hover .hover-band { opacity: 0.08; }
+    .station-col.pinned .hover-band { opacity: 0.14; }
 
     /* Tooltip */
     .tooltip {
@@ -280,487 +231,446 @@
       z-index: 20;
       pointer-events: none;
       display: none;
-      background: var(--pc-card);
-      border: 1px solid var(--pc-border-strong);
-      border-radius: 8px;
-      padding: 9px 11px;
-      box-shadow: var(--pc-tt-shadow);
-      font-size: 12px;
-      min-width: 215px;
+      background: var(--panel);
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: var(--tt-shadow);
+      font-size: var(--text-sm);
+      min-width: 225px;
     }
     .tooltip.show { display: block; }
     .tt-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
-      padding-bottom: 5px;
-      margin-bottom: 5px;
-      border-bottom: 1px solid var(--pc-border);
+      gap: 12px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
     }
-    .tt-name { font-weight: 700; color: var(--pc-fg); }
-    .tt-zone { font-size: 11px; color: var(--pc-muted); }
+    .tt-name { font-weight: 600; color: var(--ink); }
+    .tt-zone { color: var(--muted); }
     .tt-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       margin: 2px 0;
-      font-variant-numeric: tabular-nums;
     }
     .tt-row-lbl {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: var(--pc-muted);
+      gap: 7px;
+      color: var(--muted);
     }
     .tt-tot {
       display: flex;
       justify-content: space-between;
-      margin-top: 6px;
-      padding-top: 5px;
-      border-top: 1px solid var(--pc-border);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--rule);
+      font-weight: 600;
     }
     .tt-note {
       margin-top: 3px;
-      font-size: 11px;
-      color: var(--pc-muted);
-      font-variant-numeric: tabular-nums;
+      color: var(--muted);
     }
 
-    /* Legend Strip */
-    .legend-row {
+    /* Legend & Detail Bar */
+    .legend-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      margin-top: 8px;
-      border-top: 1px solid var(--pc-border);
-      font-size: 12px;
-      color: var(--pc-muted);
+      gap: 10px 20px;
+      padding: 12px 0 22px;
+      border-bottom: 1px solid var(--rule);
+      font-size: var(--text-sm);
+      color: var(--muted);
     }
-    .legend-items {
+    .legend {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .swatch {
-      display: inline-block;
       width: 10px;
       height: 10px;
       border-radius: 2px;
+      display: inline-block;
       flex-shrink: 0;
     }
-    .detail-strip {
-      font-variant-numeric: tabular-nums;
-      color: var(--pc-muted);
-    }
 
-    /* Brief Methodology Summary Card */
-    .brief-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .brief-head h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .link-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--pc-primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
-    .link-btn:hover { text-decoration: underline; }
-
-    .brief-grid {
+    /* Brief Method Section */
+    .brief {
+      padding-top: 22px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px 40px;
+      align-items: start;
     }
-    .brief-item {
-      background: var(--pc-subtle);
-      border: 1px solid var(--pc-border);
-      border-radius: 8px;
-      padding: 10px 12px;
+    .brief h2, .method-section h2 {
+      margin: 0 0 8px;
+      font-size: var(--text-heading);
+      font-weight: 600;
+      letter-spacing: -0.015em;
     }
-    .brief-item h3 {
-      margin: 0 0 4px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--pc-fg);
+    .brief p {
+      margin: 0 0 10px;
+      max-width: 62ch;
+      color: var(--muted);
     }
-    .brief-item p {
+    .brief p:last-child { margin-bottom: 0; }
+    .brief strong { color: var(--ink); font-weight: 600; }
+
+    .text-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .text-link:hover { text-decoration: underline; }
+
+    /* Scenario Callout (flat tinted strip, no nested box) */
+    .gm-summary {
+      padding: 14px 16px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+    }
+    .gm-summary h2 {
+      margin: 0 0 6px;
+      font-size: var(--text-heading);
+    }
+    .gm-summary p {
       margin: 0;
-      font-size: 12.5px;
-      color: var(--pc-muted);
-      line-height: 1.45;
+      color: var(--muted);
+      font-size: var(--text-body);
     }
 
-    /* Detailed Methodology Tab */
-    .section-title {
-      margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 700;
+    /* Methodology Tab */
+    .method-section {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
     }
-    .section-sub {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: var(--pc-muted);
+    .method-section:last-of-type { border-bottom: none; }
+    .method-section p {
+      margin: 0 0 10px;
+      max-width: 65ch;
+      color: var(--muted);
     }
     .method-list {
       margin: 0;
-      padding-left: 18px;
-      color: var(--pc-muted);
-      font-size: 13px;
+      padding-left: 20px;
+      max-width: 65ch;
+      color: var(--muted);
     }
-    .method-list li { margin-bottom: 7px; }
-    .method-list strong { color: var(--pc-fg); }
+    .method-list li { margin-bottom: 8px; }
+    .method-list strong { color: var(--ink); font-weight: 600; }
 
     .table-wrap {
       overflow-x: auto;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
-      font-variant-numeric: tabular-nums;
+      font-size: var(--text-sm);
     }
     th, td {
-      padding: 7px 10px;
-      border-bottom: 1px solid var(--pc-border);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rule);
       text-align: left;
     }
     th {
-      font-size: 11.5px;
       font-weight: 600;
-      color: var(--pc-muted);
-      background: var(--pc-subtle);
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule-strong);
       white-space: nowrap;
     }
-    td.num, th.num { text-align: right; }
-    tr.highlight-row td {
-      background: var(--pc-primary-soft);
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    tr.focus-row td {
+      background: var(--accent-tint);
       font-weight: 600;
     }
     tr.total-row td {
       font-weight: 700;
-      border-top: 2px solid var(--pc-border-strong);
-      background: var(--pc-subtle);
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: none;
     }
 
-    .footer {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--pc-faint);
+    .table-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .table-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
     }
 
-    @media (max-width: 640px) {
-      .container { padding: 14px 12px 28px; }
-      .card { padding: 12px; }
-      .title-block h1 { font-size: 18px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: var(--text-sm);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+    }
+
+    @media (max-width: 780px) {
+      .brief { grid-template-columns: 1fr; gap: 18px; }
+    }
+    @media (max-width: 680px) {
+      .chart-stage {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px;
+      }
+      .chart-svg { min-width: 740px; }
+    }
+    @media (max-width: 600px) {
+      .page { padding: 18px 14px 36px; }
+      .masthead { padding-bottom: 14px; }
+      .toolbar { padding: 14px 0 10px; }
+      .seg button { padding: 6px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="title-block">
-        <h1>Austin Light Rail (Project Connect) — Exploratory Ridership Projection</h1>
-        <p>North Lamar Transit Center → Downtown → East Riverside → AUS Airport &nbsp;•&nbsp; Blended from CapMetro APC Bus Data</p>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <h1>Austin Light Rail: North Lamar to Riverside &amp; Airport</h1>
+        <p class="dek">Weekday station boardings estimated from CapMetro bus data. Exploratory sketch, not a professional transit forecast.</p>
       </div>
-      <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" title="Toggle light/dark theme">Dark Mode</button>
+      <div class="nav-bar">
+        <nav class="tabs" role="tablist" aria-label="Sections">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="chart" type="button">Chart</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="method" type="button">Method &amp; data</button>
+        </nav>
+        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
       </div>
     </header>
 
-    <!-- Exploratory Disclaimer -->
-    <div class="caveat" role="note">
-      <span class="caveat-badge">Exploratory</span>
-      <div>
-        <strong>Independent exploratory analysis — not produced by a professional transit planner.</strong>
-        This visualization is an informal, bottom-up exercise built from public CapMetro bus boarding counts (2019 &amp; Jan–Jun 2022) to spark discussion around station spacing and route consolidation. It is not affiliated with Austin Transit Partnership (ATP) or CapMetro, and does not replace official travel-demand modeling (such as FTA STOPS or ATP's DEIS forecasts).
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <nav class="tab-bar" role="tablist" aria-label="View sections">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Projection Chart</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="methodology">Methodology &amp; Full Data</button>
-    </nav>
-
-    <!-- TAB 1: PROJECTION CHART & BRIEF SUMMARY -->
-    <section id="tab-overview" class="tab-panel active" role="tabpanel">
-      <div class="card">
-        <!-- Controls -->
-        <div class="controls-row">
-          <div class="control-groups">
-            <div class="seg-group" role="group" aria-label="Grove and Montopolis Station Scenario">
-              <button class="seg-btn scen-btn" data-scen="sep" type="button">Grove + Montopolis (18)</button>
-              <button class="seg-btn scen-btn" data-scen="con" type="button">Consolidated Grove–Mont. (17)</button>
-            </div>
-            <div class="seg-group" role="group" aria-label="Projection Mode">
-              <button class="seg-btn mode-btn" data-mode="rail" type="button">Light Rail Proj.</button>
-              <button class="seg-btn mode-btn" data-mode="bus" type="button">Bus Blend (1×)</button>
-            </div>
-            <div class="seg-group" role="group" aria-label="Baseline Ridership Year">
-              <button class="seg-btn year-btn" data-year="2019" type="button">2019 Base</button>
-              <button class="seg-btn year-btn" data-year="2022" type="button">2022 Base</button>
-            </div>
+    <!-- TAB 1: CHART + BRIEF SUMMARY -->
+    <main id="tab-chart" class="tab-panel active" role="tabpanel">
+      <div class="toolbar">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Grove and Montopolis station configuration">
+            <button class="scen-btn" data-scen="sep" type="button">Grove &amp; Montopolis (18)</button>
+            <button class="scen-btn" data-scen="con" type="button">Grove-Montopolis (17)</button>
+          </div>
+          <div class="seg" role="group" aria-label="Projection scale">
+            <button class="mode-btn" data-mode="rail" type="button">Rail projection</button>
+            <button class="mode-btn" data-mode="bus" type="button">Bus blend</button>
+          </div>
+          <div class="seg" role="group" aria-label="Baseline year">
+            <button class="year-btn" data-year="2019" type="button">2019</button>
+            <button class="year-btn" data-year="2022" type="button">2022</button>
           </div>
         </div>
-
-        <!-- KPI Strip -->
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Projected Weekday Boardings</div>
-            <div id="kpi-total" class="kpi-value">—</div>
-            <div id="kpi-total-sub" class="kpi-sub">—</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Busiest Station</div>
-            <div id="kpi-top" class="kpi-value">—</div>
-            <div id="kpi-top-sub" class="kpi-sub">—</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Grove / Montopolis Scenario</div>
-            <div id="kpi-gm" class="kpi-value">—</div>
-            <div id="kpi-gm-sub" class="kpi-sub">—</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">AUS Airport Station</div>
-            <div id="kpi-aus" class="kpi-value">—</div>
-            <div id="kpi-aus-sub" class="kpi-sub">—</div>
-          </div>
-        </div>
-
-        <!-- Interactive SVG Chart -->
-        <div id="chart-wrap" class="chart-wrap">
-          <svg id="chart-svg" class="chart-svg" viewBox="0 0 960 300" role="img" aria-label="Station-by-station projected daily weekday boardings from North Lamar TC to AUS Airport"></svg>
-
-          <div id="tooltip" class="tooltip">
-            <div class="tt-head">
-              <span id="tt-name" class="tt-name"></span>
-              <span id="tt-zone" class="tt-zone"></span>
-            </div>
-            <div id="tt-rows"></div>
-            <div class="tt-tot">
-              <span id="tt-tot-lbl">Total</span>
-              <span id="tt-tot"></span>
-            </div>
-            <div id="tt-note" class="tt-note"></div>
-          </div>
-        </div>
-
-        <!-- Legend & Pin Readout -->
-        <div class="legend-row">
-          <div class="legend-items">
-            <span class="legend-item"><span class="swatch" style="background: var(--pc-c1)"></span>Route 801</span>
-            <span class="legend-item"><span class="swatch" style="background: var(--pc-c2)"></span>Route 20</span>
-            <span class="legend-item"><span class="swatch" style="background: var(--pc-c3)"></span>Route 1</span>
-            <span class="legend-item"><span class="swatch" style="background: var(--pc-c4)"></span>Other Bus / Red Line</span>
-            <span class="legend-item"><span class="swatch" style="background: var(--pc-c5)"></span>UT Riverside Shuttles</span>
-          </div>
-          <div id="detail-strip" class="detail-strip">Hover or click any station to inspect</div>
+        <div class="summary-inline">
+          <span id="summary-total" class="summary-total">20,261</span>
+          <span id="summary-sub">weekday boardings</span>
         </div>
       </div>
 
-      <!-- Brief High-Level Methodology Summary -->
-      <div class="card">
-        <div class="brief-head">
-          <h2>How This Projection Works (Brief Summary)</h2>
-          <button id="open-method-btn" class="link-btn" type="button">Read full methodology &amp; station table →</button>
-        </div>
-        <div class="brief-grid">
-          <div class="brief-item">
-            <h3>1. Real CapMetro Bus Data</h3>
-            <p>Starts from public CapMetro Automatic Passenger Counter (APC) weekday stop-level boardings (2019 pre-COVID and Jan–Jun 2022) across Routes <strong>801, 20, 1</strong>, overlapping corridor/feeder buses, Red Line transfers, and <strong>UT East Riverside Shuttles</strong>.</p>
+      <div id="chart-wrap" class="chart-stage">
+        <svg id="chart-svg" class="chart-svg" viewBox="0 0 1000 315" role="img" aria-label="Projected weekday boardings by station from North Lamar Transit Center to AUS Airport"></svg>
+
+        <div id="tooltip" class="tooltip">
+          <div class="tt-head">
+            <span id="tt-name" class="tt-name"></span>
+            <span id="tt-zone" class="tt-zone"></span>
           </div>
-          <div class="brief-item">
-            <h3>2. Non-1:1 Stop Consolidation</h3>
-            <p>Bus stops within 0.35 mi of the alignment map to their nearest Light Rail station using a continuous walk-distance decay curve (<em>e<sup>−0.85d</sup></em>) plus route-specific capture shares so off-corridor branches aren't double-counted.</p>
+          <div id="tt-rows"></div>
+          <div class="tt-tot">
+            <span id="tt-tot-lbl">Total</span>
+            <span id="tt-tot"></span>
           </div>
-          <div class="brief-item">
-            <h3>3. Rail Attraction Uplift</h3>
-            <p><strong>Bus Blend (1×)</strong> shows pure captured bus riders. <strong>Light Rail Proj.</strong> applies an illustrative <strong>1.35×</strong> corridor rail/reliability uplift (and <strong>2.5×</strong> at AUS Airport where direct rail beats mixed-traffic bus travel time).</p>
-          </div>
-          <div class="brief-item">
-            <h3>4. Grove–Montopolis Test</h3>
-            <p>Grove and Montopolis sit just <strong>0.31 mi</strong> apart. Consolidating them into a single station just east of Grove Blvd retains <strong>~92%</strong> of combined boardings (less than −0.5% corridor impact) while forming a top-tier station.</p>
-          </div>
+          <div id="tt-note" class="tt-note"></div>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 2: DETAILED METHODOLOGY & DATA TABLE -->
-    <section id="tab-methodology" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <h2 class="section-title">Detailed Methodology &amp; Consolidation Rules</h2>
-        <p class="section-sub">How individual bus stops from CapMetro's public <code>CapMetro_Ridership</code> ArcGIS dataset (weekday boardings) were mapped onto the 18-station (or 17-station consolidated) NLTC → Downtown → East Riverside → AUS Airport alignment.</p>
-        <ol class="method-list">
-          <li><strong>Data Cleaning &amp; Deduplication:</strong> Monthly weekday stop boardings were aggregated across all months of 2019 (12 months, pre-pandemic baseline) and 2022 (Jan–Jun, latest public release). In months with a mid-month service booking switch (which produce two average-daily rows per stop), rows were averaged rather than summed to prevent double-counting.</li>
-          <li><strong>Geospatial Spine Filter &amp; Voronoi Assignment:</strong> Stops along each included route segment within 0.35 miles of the rail spine (0.65 miles for UT East Riverside shuttles; direct mapping for AUS terminal/employee stops) were assigned to their nearest Light Rail station by Haversine distance.</li>
-          <li><strong>Continuous Walk-Distance Decay:</strong> Rather than a binary cutoff, consolidated bus stops retain riders according to <code>retention = exp(−0.85 × distance_miles)</code> up to 0.65 miles (e.g., <code>0.0 mi → 100%</code>, <code>0.15 mi → 88%</code>, <code>0.25 mi → 81%</code>, <code>0.40 mi → 71%</code>, <code>0.55 mi → 63%</code>).</li>
-          <li><strong>Northern Terminus &amp; Downtown Adjustments:</strong>
-            At <strong>North Lamar Transit Center</strong> (northern terminus of this alignment), <strong>45%</strong> of Route 801 southbound riders boarding north of NLTC (Tech Ridge through Fairfield) are modeled as bus-to-rail transfers alongside local NLTC bay feeders.
-            In <strong>Downtown</strong>, because current trunk buses cluster on Guadalupe/Lavaca (Republic Square), <strong>22%</strong> of <code>Congress</code> boardings are shifted east to <code>Cesar Chavez</code> to reflect closer access to the Convention Center, Rainey St, and Red Line Downtown Station.
-          </li>
-          <li><strong>Rail Attraction Multipliers (Optional Toggle):</strong> <em>Bus Blend (1×)</em> displays purely consolidated historical bus boardings. <em>Light Rail Proj.</em> applies a <strong>1.35×</strong> dedicated-right-of-way rail bias/growth factor across corridor stations and <strong>2.5×</strong> at <strong>AUS Airport</strong>, yielding ~20.3k daily boardings (2019 base) — broadly comparable in scale to ATP's official DEIS opening-year forecast (~18.7k daily linked trips for Phase 1 in 2033).</li>
-        </ol>
+      <div class="legend-bar">
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background: var(--c-801)"></span>Route 801</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--c-20)"></span>Route 20</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--c-1)"></span>Route 1</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--c-oth)"></span>Other bus &amp; Red Line</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--c-ut)"></span>UT Riverside shuttles</span>
+        </div>
+        <span id="detail-strip">Hover or click any station</span>
       </div>
 
-      <div class="card">
-        <h2 class="section-title">Route Capture Weights</h2>
-        <p class="section-sub">To avoid double-counting riders heading to off-corridor branches (such as South Congress, Burnet Rd, Manor Rd, or Del Valle), each route contributes only its estimated corridor-aligned share.</p>
+      <section class="brief">
+        <div>
+          <h2>How this is estimated</h2>
+          <p>Bus stops within 0.35 miles of the alignment are assigned to their nearest light rail station with walk-distance decay (e<sup>-0.85d</sup>), weighted by each route's share of corridor travel across Routes 801, 20, 1, parallel buses, Red Line transfers, and UT East Riverside shuttles.</p>
+          <p><strong>Bus blend</strong> shows pure captured bus boardings. <strong>Rail projection</strong> applies an illustrative 1.35x corridor rail uplift and 2.5x at AUS Airport. <button id="open-method" class="text-link" type="button">Full method and station table &rarr;</button></p>
+        </div>
+        <div class="gm-summary">
+          <h2>Grove-Montopolis consolidation</h2>
+          <p id="gm-callout">Grove and Montopolis sit 0.31 miles apart. Combining them into one station just east of Grove Blvd retains <strong>92%</strong> of their combined boardings (942 vs. 1,025, or -0.4% corridor-wide).</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: METHOD & FULL DATA -->
+    <section id="tab-method" class="tab-panel" role="tabpanel">
+      <div class="method-section">
+        <h2>Consolidation method</h2>
+        <ul class="method-list">
+          <li><strong>Source data:</strong> Public CapMetro Automatic Passenger Counter (APC) weekday stop-level boardings for 2019 (pre-COVID full year) and Jan to Jun 2022 (latest public release). Months with mid-month booking changes are averaged rather than summed.</li>
+          <li><strong>Stop-to-station mapping:</strong> Stops within 0.35 mi of the rail spine (0.65 mi for UT East Riverside shuttles, plus direct mapping for airport stops) map to the closest rail station, discounted by walk distance via exp(-0.85 * miles) up to 0.65 mi.</li>
+          <li><strong>Terminus and downtown adjustments:</strong> At North Lamar TC, 45% of southbound Route 801 riders boarding north of NLTC are counted as transfers. Downtown, 22% of Congress boardings shift east to Cesar Chavez to reflect walk access from East Downtown and Rainey St.</li>
+          <li><strong>Rail multiplier:</strong> Rail projection scales bus boardings by 1.35x along the corridor and 2.5x at AUS Airport.</li>
+        </ul>
+      </div>
+
+      <div class="method-section">
+        <h2>Route capture weights</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Layer / Route</th>
-                <th>Corridor Segment Included</th>
-                <th class="num">Capture Share</th>
-                <th>Rationale</th>
+                <th>Route group</th>
+                <th>Corridor segment</th>
+                <th class="num">Share</th>
+                <th>Note</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Route 801</strong></td>
-                <td>NLTC → Waterfront (+ north-end NLTC transfers)</td>
+                <td>NLTC to Waterfront (+ north transfers)</td>
                 <td class="num">85% / 45%</td>
-                <td>Direct North Lamar/Guadalupe trunk replacement; ~15% stay on South Congress past Waterfront. 45% of north-of-NLTC SB riders transfer at NLTC.</td>
+                <td>Remaining ~15% continue down South Congress; 45% of north-of-NLTC SB riders transfer at NLTC.</td>
               </tr>
               <tr>
                 <td><strong>Route 20</strong></td>
-                <td>UT → Downtown → East Riverside → AUS Airport</td>
+                <td>UT, Downtown, East Riverside, AUS</td>
                 <td class="num">90%</td>
-                <td>Near-complete replacement of the East Riverside &amp; Airport trunk; ~10% kept for northeast Manor Rd trips.</td>
+                <td>Direct East Riverside and airport replacement; ~10% kept for Manor Rd branch.</td>
               </tr>
               <tr>
                 <td><strong>Route 1</strong></td>
-                <td>NLTC → Waterfront</td>
+                <td>NLTC to Waterfront</td>
                 <td class="num">75%</td>
-                <td>Local parallel to 801; captures intermediate local stops between Rapid stations via walk-decay.</td>
+                <td>Local parallel stops consolidated via walk-distance decay.</td>
               </tr>
               <tr>
-                <td><strong>UT Riverside Shuttles</strong> (670, 671, 672, 680)</td>
-                <td>East Riverside apartments ↔ UT West Mall</td>
+                <td><strong>UT shuttles</strong> (670, 671, 672, 680)</td>
+                <td>East Riverside to UT West Mall</td>
                 <td class="num">70%</td>
-                <td>Large direct student flow between Pleasant Valley/Crossing Place/Elmont and UT Campus.</td>
+                <td>Student trips between Crossing Place / Elmont / Pleasant Valley and UT.</td>
               </tr>
               <tr>
-                <td><strong>Route 7</strong></td>
-                <td>Downtown → Waterfront → Lakeshore → Pleasant Valley</td>
-                <td class="num">70%</td>
-                <td>Direct East Riverside overlap before turning south toward Dove Springs.</td>
+                <td><strong>Route 7 &amp; Route 271</strong></td>
+                <td>Downtown to Pleasant Valley; Grove to Yellow Jacket</td>
+                <td class="num">70% / 60%</td>
+                <td>Parallel East Riverside segments before diverging south or east.</td>
               </tr>
               <tr>
-                <td><strong>Route 271</strong></td>
-                <td>Grove → Montopolis → Yellow Jacket</td>
-                <td class="num">60%</td>
-                <td>Strong East Riverside/SH 71 overlap serving Grove, Montopolis, and Yellow Jacket.</td>
-              </tr>
-              <tr>
-                <td><strong>Routes 803, 3, 19</strong></td>
-                <td>38th St → UT → Downtown (Guadalupe/Lavaca)</td>
+                <td><strong>Routes 803, 3, 19, 17</strong></td>
+                <td>38th St to Downtown</td>
                 <td class="num">35%</td>
-                <td>Shares Drag/Downtown trunk; ~65% of riders continue northwest on Burnet Rd or southwest on South Lamar.</td>
+                <td>Guadalupe / Cesar Chavez trunk overlap; most riders head to Burnet Rd or South Lamar.</td>
               </tr>
               <tr>
-                <td><strong>Route 17 &amp; Red Line (550)</strong></td>
-                <td>Cesar Chavez / Downtown &amp; Crestview</td>
-                <td class="num">35% / 30%</td>
-                <td>East Downtown Cesar Chavez overlap and commuter-rail-to-light-rail transfers at Crestview &amp; Downtown.</td>
-              </tr>
-              <tr>
-                <td><strong>Hub Feeders</strong> (300, 310, 311, 350, 383, 323)</td>
-                <td>NLTC, Crestview, Pleasant Valley, Grove/Montopolis</td>
-                <td class="num">25%–30%</td>
-                <td>Estimated crosstown bus-to-rail transfer share at major transfer nodes (including Ruiz Library / ACC).</td>
+                <td><strong>Red Line (550) &amp; feeders</strong> (300, 310, 311, 350, 383, 323)</td>
+                <td>NLTC, Crestview, Cesar Chavez, Riverside hubs</td>
+                <td class="num">25% to 30%</td>
+                <td>Transfer share at major rail and crosstown bus intersections.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="section-title">Grove + Montopolis vs. Consolidated Grove–Montopolis</h2>
-        <p class="section-sub">In CapMetro's stop geometry, <code>Riverside/Grove</code> (30.2270, −97.7078) and <code>Riverside/Montopolis</code> (30.2250, −97.7031) are <strong>0.31 miles</strong> apart. Placing a single consolidated station just east of Grove Blvd (~Clubview, 30.2266, −97.7064) keeps nearly all high-volume stops within a 2–5 minute walk while adding walk friction primarily east of Montopolis Dr (e.g., Vargas Rd).</p>
+      <div class="method-section">
+        <h2>Grove and Montopolis comparison</h2>
+        <p>Riverside/Grove and Riverside/Montopolis are 0.31 miles apart. Placing one consolidated station just east of Grove Blvd (near Clubview) keeps Grove, Ruiz Library / ACC, and Montopolis/Kasper within a 2 to 5 minute walk, with most walk-distance loss occurring east of Montopolis toward Vargas Rd.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Scenario / Baseline</th>
+                <th>Scenario</th>
                 <th class="num">Grove</th>
                 <th class="num">Montopolis</th>
-                <th class="num">Combined / Consolidated</th>
+                <th class="num">Separate sum</th>
+                <th class="num">Consolidated</th>
                 <th class="num">Retained</th>
-                <th class="num">Net Corridor Delta</th>
+                <th class="num">Line delta</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>2019 Light Rail Proj. (1.35×)</strong></td>
+                <td>2019 rail projection</td>
                 <td class="num">544</td>
                 <td class="num">481</td>
-                <td class="num">1,025 → <strong>942</strong></td>
+                <td class="num">1,025</td>
+                <td class="num"><strong>942</strong></td>
                 <td class="num">91.9%</td>
-                <td class="num">−82 (−0.40%)</td>
+                <td class="num">-82 (-0.4%)</td>
               </tr>
               <tr>
-                <td>2019 Bus Blend (1×)</td>
+                <td>2019 bus blend</td>
                 <td class="num">403</td>
                 <td class="num">356</td>
-                <td class="num">759 → <strong>698</strong></td>
+                <td class="num">759</td>
+                <td class="num"><strong>698</strong></td>
                 <td class="num">92.0%</td>
-                <td class="num">−61 (−0.41%)</td>
+                <td class="num">-61 (-0.4%)</td>
               </tr>
               <tr>
-                <td><strong>2022 Light Rail Proj. (1.35×)</strong></td>
+                <td>2022 rail projection</td>
                 <td class="num">375</td>
                 <td class="num">312</td>
-                <td class="num">687 → <strong>633</strong></td>
+                <td class="num">687</td>
+                <td class="num"><strong>633</strong></td>
                 <td class="num">92.1%</td>
-                <td class="num">−54 (−0.49%)</td>
+                <td class="num">-54 (-0.5%)</td>
               </tr>
               <tr>
-                <td>2022 Bus Blend (1×)</td>
+                <td>2022 bus blend</td>
                 <td class="num">278</td>
                 <td class="num">231</td>
-                <td class="num">509 → <strong>469</strong></td>
+                <td class="num">509</td>
+                <td class="num"><strong>469</strong></td>
                 <td class="num">92.1%</td>
-                <td class="num">−40 (−0.51%)</td>
+                <td class="num">-40 (-0.5%)</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card">
-        <div class="brief-head">
-          <h2 class="section-title" style="margin:0">Station-by-Station Data Table</h2>
-          <span id="table-context" style="font-size:12px; color:var(--pc-muted)">Synced with active chart controls</span>
+      <div class="method-section">
+        <div class="table-header-row">
+          <h2 style="margin:0">Station boardings</h2>
+          <span id="table-meta" class="table-meta"></span>
         </div>
         <div class="table-wrap">
           <table>
@@ -773,7 +683,7 @@
                 <th class="num">20</th>
                 <th class="num">1</th>
                 <th class="num">Other</th>
-                <th class="num">UT Shuttles</th>
+                <th class="num">UT</th>
                 <th class="num">Total</th>
                 <th class="num">Share</th>
               </tr>
@@ -783,28 +693,24 @@
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="section-title">Key Caveats &amp; Limitations</h2>
-        <ul class="method-list">
-          <li><strong>Not a Professional Travel-Demand Model:</strong> This is an exploratory spreadsheet/GIS-style projection created without access to origin-destination matrices, trip-table microsimulation, fare elasticity, or detailed bus network redesign plans.</li>
-          <li><strong>No Future Land-Use / TOD Growth Model:</strong> Station projections scale historical bus usage rather than modeling future apartment/office development around East Riverside, Grove/ACC, Crestview, or North Lamar TC by 2033–2045.</li>
-          <li><strong>Data Vintage:</strong> Public stop-level CapMetro APC data in the Texas/ArcGIS open portal runs through June 2022; post-2022 ridership recovery, remote-work shifts, and recent Austin population growth are not directly observed in the raw counts.</li>
-          <li><strong>Single-Corridor Scope:</strong> This exercise examines the NLTC → Downtown → East Riverside → Airport spine and intentionally omits the South Congress (SoCo / Oltorf) branch of Phase 1.</li>
-        </ul>
+      <div class="method-section">
+        <h2>Limitations</h2>
+        <p>This is an informal, exploratory estimate created without a travel-demand model, origin-destination matrix, or future land-use forecast. It relies on 2019 and Jan to Jun 2022 public bus counts and excludes the South Congress (SoCo / Oltorf) branch.</p>
       </div>
     </section>
 
-    <footer class="footer">
-      Source: Public CapMetro APC Ridership Dataset (2019 &amp; Jan–Jun 2022) &nbsp;•&nbsp; Standalone exploratory visualization (self-contained HTML, works offline)
+    <footer>
+      <span>Data: CapMetro public APC weekday ridership (2019 &amp; Jan to Jun 2022)</span>
+      <span>Exploratory visualization, not affiliated with ATP or CapMetro</span>
     </footer>
   </div>
 
   <script>
     const STATIONS_SEP = [
-      { full: "North Lamar TC", short: "North Lamar TC", zone: "North Ext" },
-      { full: "Crestview", short: "Crestview", zone: "North Ext" },
-      { full: "Koenig / Brentwood", short: "Koenig/Brentwood", zone: "North Ext" },
-      { full: "Triangle", short: "Triangle", zone: "North Ext" },
+      { full: "North Lamar TC", short: "North Lamar TC", zone: "North ext." },
+      { full: "Crestview", short: "Crestview", zone: "North ext." },
+      { full: "Koenig / Brentwood", short: "Koenig", zone: "North ext." },
+      { full: "Triangle", short: "Triangle", zone: "North ext." },
       { full: "38th Street", short: "38th St", zone: "UT / Central" },
       { full: "29th Street", short: "29th St", zone: "UT / Central" },
       { full: "UT / West Mall", short: "UT West Mall", zone: "UT / Central" },
@@ -812,22 +718,21 @@
       { full: "Wooldridge Square", short: "Wooldridge Sq", zone: "Downtown" },
       { full: "Congress", short: "Congress", zone: "Downtown" },
       { full: "Cesar Chavez", short: "Cesar Chavez", zone: "Downtown" },
-      { full: "Waterfront", short: "Waterfront", zone: "E. Riverside" },
-      { full: "Lakeshore", short: "Lakeshore", zone: "E. Riverside" },
-      { full: "Pleasant Valley", short: "Pleasant Valley", zone: "E. Riverside" },
-      { full: "Grove", short: "Grove", zone: "E. Riverside", focus: true },
-      { full: "Montopolis", short: "Montopolis", zone: "E. Riverside", focus: true },
-      { full: "Yellow Jacket", short: "Yellow Jacket", zone: "E. Riverside" },
-      { full: "AUS Airport", short: "AUS Airport", zone: "Airport Ext", airport: true }
+      { full: "Waterfront", short: "Waterfront", zone: "East Riverside" },
+      { full: "Lakeshore", short: "Lakeshore", zone: "East Riverside" },
+      { full: "Pleasant Valley", short: "Pleasant Valley", zone: "East Riverside" },
+      { full: "Grove", short: "Grove", zone: "East Riverside", focus: true },
+      { full: "Montopolis", short: "Montopolis", zone: "East Riverside", focus: true },
+      { full: "Yellow Jacket", short: "Yellow Jacket", zone: "East Riverside" },
+      { full: "AUS Airport", short: "AUS Airport", zone: "Airport", airport: true }
     ];
 
     const STATIONS_CON = [
       ...STATIONS_SEP.slice(0, 14),
-      { full: "Grove–Montopolis (East of Grove)", short: "Grove–Mont.", zone: "E. Riverside", focus: true },
+      { full: "Grove-Montopolis (East of Grove)", short: "Grove-Mont.", zone: "East Riverside", focus: true },
       ...STATIONS_SEP.slice(16)
     ];
 
-    // [r801, r20, r1, other, ut_shuttles] pure consolidated weekday boardings
     const BUS_DATA = {
       sep_2019: [[1393,0,152,204,0],[298,0,121,259,0],[223,0,113,0,0],[377,0,90,0,0],[192,0,74,108,0],[404,48,96,203,0],[700,510,124,287,852],[243,123,48,112,0],[408,220,85,325,0],[625,477,118,564,0],[176,134,33,349,0],[167,176,41,105,0],[0,230,0,193,0],[0,780,0,309,602],[0,199,0,204,0],[0,233,0,123,0],[0,126,0,54,0],[0,323,0,0,0]],
       con_2019: [[1393,0,152,204,0],[298,0,121,259,0],[223,0,113,0,0],[377,0,90,0,0],[192,0,74,108,0],[404,48,96,203,0],[700,510,124,287,852],[243,123,48,112,0],[408,220,85,325,0],[625,477,118,564,0],[176,134,33,349,0],[167,176,41,105,0],[0,230,0,193,0],[0,780,0,309,602],[0,389,0,309,0],[0,126,0,54,0],[0,323,0,0,0]],
@@ -836,28 +741,26 @@
     };
 
     const SERIES = [
-      { key: 0, label: "Route 801", color: "var(--pc-c1)" },
-      { key: 1, label: "Route 20", color: "var(--pc-c2)" },
-      { key: 2, label: "Route 1", color: "var(--pc-c3)" },
-      { key: 3, label: "Other (7/803/271/550+)", color: "var(--pc-c4)" },
-      { key: 4, label: "UT Riverside Shuttles", color: "var(--pc-c5)" }
+      { key: 0, label: "Route 801", color: "var(--c-801)" },
+      { key: 1, label: "Route 20", color: "var(--c-20)" },
+      { key: 2, label: "Route 1", color: "var(--c-1)" },
+      { key: 3, label: "Other bus & Red Line", color: "var(--c-oth)" },
+      { key: 4, label: "UT Riverside shuttles", color: "var(--c-ut)" }
     ];
 
     const state = { scen: "sep", mode: "rail", year: "2019", pinned: null };
 
-    // Theme initialization (respects OS preference by default)
     const htmlEl = document.documentElement;
     const themeBtn = document.getElementById("theme-toggle");
     function setTheme(theme) {
       htmlEl.setAttribute("data-theme", theme);
-      themeBtn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
     }
     setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     themeBtn.addEventListener("click", () => {
       setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // Tab switching
     function switchTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => {
         const active = b.dataset.tab === name;
@@ -869,19 +772,18 @@
       });
     }
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.getElementById("open-method-btn").addEventListener("click", () => {
-      switchTab("methodology");
+    document.getElementById("open-method").addEventListener("click", () => {
+      switchTab("method");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Chart & UI elements
     const svg = document.getElementById("chart-svg");
     const chartWrap = document.getElementById("chart-wrap");
     const tooltip = document.getElementById("tooltip");
     const detailStrip = document.getElementById("detail-strip");
 
-    const W = 960, H = 300;
-    const M = { top: 26, right: 14, bottom: 88, left: 48 };
+    const W = 1000, H = 315;
+    const M = { top: 26, right: 12, bottom: 92, left: 48 };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
 
@@ -935,37 +837,23 @@
       const totals = rows.map(r => r.reduce((a, b) => a + b, 0));
       const sumTotal = totals.reduce((a, b) => a + b, 0);
 
-      let topIdx = 0;
-      for (let i = 1; i < totals.length; i++) if (totals[i] > totals[topIdx]) topIdx = i;
-
       const sepRows = getScaledRows("sep");
       const conRows = getScaledRows("con");
       const gVal = sepRows[14].reduce((a, b) => a + b, 0);
       const mVal = sepRows[15].reduce((a, b) => a + b, 0);
       const gmVal = conRows[14].reduce((a, b) => a + b, 0);
-      const gmRet = ((gmVal / (gVal + mVal)) * 100).toFixed(1);
+      const gmRet = ((gmVal / (gVal + mVal)) * 100).toFixed(0);
       const delta = gmVal - (gVal + mVal);
-      const ausVal = totals[totals.length - 1];
+      const pctCorr = ((delta / sepRows.reduce((s, r) => s + r.reduce((a, b) => a + b, 0), 0)) * 100).toFixed(1);
 
-      // Update KPI cards
-      document.getElementById("kpi-total").textContent = sumTotal.toLocaleString();
-      document.getElementById("kpi-total-sub").textContent = `${stations.length} stations • ${state.mode === "rail" ? "1.35× rail / 2.5× AUS" : "1.0× pure bus blend"} (${state.year})`;
+      document.getElementById("summary-total").textContent = sumTotal.toLocaleString();
+      document.getElementById("summary-sub").textContent = state.scen === "sep"
+        ? `weekday boardings (${state.year})`
+        : `weekday boardings (${delta}/day vs. separate)`;
 
-      document.getElementById("kpi-top").textContent = stations[topIdx].short;
-      document.getElementById("kpi-top-sub").textContent = `${totals[topIdx].toLocaleString()}/day (${((totals[topIdx] / sumTotal) * 100).toFixed(1)}% of line)`;
+      document.getElementById("gm-callout").innerHTML =
+        `Grove and Montopolis sit 0.31 miles apart. One station just east of Grove Blvd retains <strong>${gmRet}%</strong> of their combined boardings (${gmVal.toLocaleString()} vs. ${(gVal + mVal).toLocaleString()}, or ${pctCorr}% corridor-wide).`;
 
-      if (state.scen === "sep") {
-        document.getElementById("kpi-gm").textContent = `${gVal.toLocaleString()} + ${mVal.toLocaleString()}`;
-        document.getElementById("kpi-gm-sub").textContent = `${(gVal + mVal).toLocaleString()} combined • Consolidated keeps ${gmRet}%`;
-      } else {
-        document.getElementById("kpi-gm").textContent = gmVal.toLocaleString();
-        document.getElementById("kpi-gm-sub").textContent = `${gmRet}% of Grove+Mont. (${delta}/day net)`;
-      }
-
-      document.getElementById("kpi-aus").textContent = `${ausVal.toLocaleString()} / day`;
-      document.getElementById("kpi-aus-sub").textContent = state.mode === "rail" ? "2.5× direct airport rail uplift" : "Route 20 baseline boardings";
-
-      // Consistent Y-axis across both scenarios
       const maxBoth = Math.max(
         ...sepRows.map(r => r.reduce((a, b) => a + b, 0)),
         ...conRows.map(r => r.reduce((a, b) => a + b, 0))
@@ -975,44 +863,45 @@
 
       const n = stations.length;
       const slotW = plotW / n;
-      const barW = Math.min(32, Math.floor(slotW * 0.62));
+      const barW = Math.min(34, Math.floor(slotW * 0.62));
       const spineY = M.top + plotH;
 
       svg.innerHTML = "";
 
-      // Corridor segment bands
+      // Corridor zone labels & subtle vertical dividers
       const zones = computeZones(stations);
       zones.forEach((z, zi) => {
         const x1 = M.left + z.start * slotW;
         const x2 = M.left + (z.end + 1) * slotW;
-        if (zi % 2 === 1) {
-          svg.appendChild(svgEl("rect", {
-            x: x1, y: M.top, width: x2 - x1, height: plotH,
-            fill: "var(--pc-fg)", opacity: "0.03"
+        if (zi > 0) {
+          svg.appendChild(svgEl("line", {
+            x1, x2: x1, y1: M.top - 4, y2: spineY,
+            stroke: "var(--rule)", "stroke-width": "1"
           }));
         }
         const lbl = svgEl("text", {
-          x: (x1 + x2) / 2, y: M.top - 9,
+          x: (x1 + x2) / 2, y: M.top - 10,
           "text-anchor": "middle",
-          fill: "var(--pc-muted)",
-          "font-size": "11.5",
-          "font-weight": "600"
+          fill: "var(--muted)",
+          "font-size": "12",
+          "font-weight": "500"
         });
         lbl.textContent = z.label;
         svg.appendChild(lbl);
       });
 
-      // Highlight bracket around Grove / Montopolis
+      // Highlight bracket on Grove / Montopolis
       const focusIdxs = stations.map((s, i) => s.focus ? i : -1).filter(i => i >= 0);
       if (focusIdxs.length) {
         const fx1 = M.left + focusIdxs[0] * slotW + 2;
         const fx2 = M.left + (focusIdxs[focusIdxs.length - 1] + 1) * slotW - 2;
         svg.appendChild(svgEl("rect", {
           x: fx1, y: M.top + 2, width: fx2 - fx1, height: plotH - 2,
-          rx: 5,
-          fill: "var(--pc-primary)", "fill-opacity": "0.08",
-          stroke: "var(--pc-primary)", "stroke-opacity": "0.55",
-          "stroke-width": "1.3", "stroke-dasharray": "3,3"
+          rx: 4,
+          fill: "var(--accent-tint)",
+          stroke: "var(--accent-stroke)",
+          "stroke-width": "1.2",
+          "stroke-dasharray": "3,3"
         }));
       }
 
@@ -1022,27 +911,21 @@
         const y = yScale(v);
         svg.appendChild(svgEl("line", {
           x1: M.left, x2: W - M.right, y1: y, y2: y,
-          stroke: "var(--pc-border)",
+          stroke: t === 0 ? "var(--rule-strong)" : "var(--rule)",
           "stroke-width": t === 0 ? "1.3" : "1",
           "stroke-dasharray": t === 0 ? "none" : "2,3"
         }));
         const lbl = svgEl("text", {
-          x: M.left - 8, y: y + 4,
+          x: M.left - 10, y: y + 4,
           "text-anchor": "end",
-          fill: "var(--pc-muted)",
-          "font-size": "11.5"
+          fill: "var(--muted)",
+          "font-size": "12"
         });
         lbl.textContent = v.toLocaleString();
         svg.appendChild(lbl);
       }
 
-      // Spine
-      svg.appendChild(svgEl("line", {
-        x1: M.left, x2: W - M.right, y1: spineY, y2: spineY,
-        stroke: "var(--pc-border-strong)", "stroke-width": "1.5"
-      }));
-
-      // Bars
+      // Station bars
       rows.forEach((row, i) => {
         const st = stations[i];
         const cx = M.left + i * slotW + slotW / 2;
@@ -1054,7 +937,7 @@
         g.appendChild(svgEl("rect", {
           class: "hover-band",
           x: M.left + i * slotW, y: M.top, width: slotW, height: plotH,
-          fill: "var(--pc-primary)", opacity: "0"
+          fill: "var(--ink)", opacity: "0"
         }));
 
         let curY = spineY;
@@ -1065,34 +948,28 @@
           curY -= h;
           g.appendChild(svgEl("rect", {
             x: bx, y: curY, width: barW, height: Math.max(h, 1),
-            rx: si === nonZero.length - 1 ? 2.5 : 0,
+            rx: si === nonZero.length - 1 ? 2 : 0,
             fill: s.color
           }));
         });
 
         if (st.focus || st.airport) {
           const vTxt = svgEl("text", {
-            x: cx, y: Math.max(M.top + 13, curY - 6),
+            x: cx, y: Math.max(M.top + 14, curY - 7),
             "text-anchor": "middle",
-            fill: st.focus ? "var(--pc-primary)" : "var(--pc-fg)",
-            "font-size": "11",
-            "font-weight": "700"
+            fill: st.focus ? "var(--accent)" : "var(--ink)",
+            "font-size": "11.5",
+            "font-weight": "600"
           });
           vTxt.textContent = tot.toLocaleString();
           g.appendChild(vTxt);
         }
 
-        g.appendChild(svgEl("circle", {
-          cx, cy: spineY, r: st.focus || st.airport || i === 0 ? 3.5 : 2.3,
-          fill: st.focus ? "var(--pc-primary)" : "var(--pc-fg)",
-          opacity: st.focus || st.airport || i === 0 ? "0.95" : "0.45"
-        }));
-
         const txt = svgEl("text", {
-          transform: `translate(${cx + 3}, ${spineY + 10}) rotate(-42)`,
+          transform: `translate(${cx + 4}, ${spineY + 12}) rotate(-42)`,
           "text-anchor": "end",
-          fill: (st.focus || state.pinned === i) ? "var(--pc-primary)" : "var(--pc-muted)",
-          "font-size": "11.5",
+          fill: (st.focus || state.pinned === i) ? "var(--accent)" : "var(--muted)",
+          "font-size": "12",
           "font-weight": (st.focus || state.pinned === i || st.airport || i === 0) ? "600" : "400"
         });
         txt.textContent = st.short;
@@ -1106,7 +983,7 @@
         hit.addEventListener("mousemove", e => moveTooltip(e));
         hit.addEventListener("mouseleave", () => {
           tooltip.classList.remove("show");
-          updateDetailStrip(state.pinned, stations, rows, gVal, mVal, gmVal, gmRet, delta);
+          updateDetailStrip(state.pinned, stations, rows);
         });
         hit.addEventListener("click", () => {
           state.pinned = state.pinned === i ? null : i;
@@ -1117,7 +994,7 @@
         svg.appendChild(g);
       });
 
-      updateDetailStrip(state.pinned, stations, rows, gVal, mVal, gmVal, gmRet, delta);
+      updateDetailStrip(state.pinned, stations, rows);
       renderDataTable(stations, rows, totals, sumTotal);
     }
 
@@ -1137,14 +1014,14 @@
         if (row[s.key] > 0) {
           const div = document.createElement("div");
           div.className = "tt-row";
-          div.innerHTML = `<span class="tt-row-lbl"><span class="swatch" style="background:${s.color}"></span>${s.label}</span><strong>${row[s.key].toLocaleString()}</strong>`;
+          div.innerHTML = `<span class="tt-row-lbl"><span class="swatch" style="background:${s.color}"></span>${s.label}</span><span>${row[s.key].toLocaleString()}</span>`;
           container.appendChild(div);
         }
       });
 
-      document.getElementById("tt-tot-lbl").textContent = state.mode === "rail" ? `Rail Proj. (${m}×)` : "Bus Blend (1.0×)";
+      document.getElementById("tt-tot-lbl").textContent = state.mode === "rail" ? `Rail projection (${m}x)` : "Bus blend";
       document.getElementById("tt-tot").textContent = `${tot.toLocaleString()} / day`;
-      document.getElementById("tt-note").textContent = `${share}% of corridor • Station #${i + 1} of ${stations.length}`;
+      document.getElementById("tt-note").textContent = `${share}% of corridor (station ${i + 1} of ${stations.length})`;
 
       tooltip.classList.add("show");
       moveTooltip(e);
@@ -1152,8 +1029,8 @@
 
     function moveTooltip(e) {
       const rect = chartWrap.getBoundingClientRect();
-      const ttW = tooltip.offsetWidth || 220;
-      const ttH = tooltip.offsetHeight || 145;
+      const ttW = tooltip.offsetWidth || 225;
+      const ttH = tooltip.offsetHeight || 150;
       let x = e.clientX - rect.left + 12;
       let y = e.clientY - rect.top - 12;
       if (x + ttW > rect.width - 4) x = e.clientX - rect.left - ttW - 12;
@@ -1163,22 +1040,22 @@
       tooltip.style.top = `${y}px`;
     }
 
-    function updateDetailStrip(idx, stations, rows, gVal, mVal, gmVal, gmRet, delta) {
+    function updateDetailStrip(idx, stations, rows) {
       if (idx !== null && idx !== undefined && stations[idx]) {
         const st = stations[idx];
         const row = rows[idx];
         const tot = row.reduce((a, b) => a + b, 0);
-        detailStrip.textContent = `Pinned — ${st.full}: ${tot.toLocaleString()}/day (801: ${row[0]}, 20: ${row[1]}, 1: ${row[2]}, Other: ${row[3]}, UT: ${row[4]})`;
+        detailStrip.textContent = `${st.full}: ${tot.toLocaleString()}/day (801: ${row[0]}, 20: ${row[1]}, 1: ${row[2]}, Other: ${row[3]}, UT: ${row[4]})`;
         return;
       }
-      detailStrip.textContent = `Grove+Mont: ${(gVal + mVal).toLocaleString()} vs Consolidated: ${gmVal.toLocaleString()} (${gmRet}% retained, ${delta}/day)`;
+      detailStrip.textContent = "Hover or click any station";
     }
 
     function renderDataTable(stations, rows, totals, sumTotal) {
       const tbody = document.getElementById("data-table-body");
-      const modeLbl = state.mode === "rail" ? "Light Rail Proj. (1.35× / 2.5× AUS)" : "Bus Blend (1.0×)";
-      const scenLbl = state.scen === "sep" ? "Separate Grove + Montopolis" : "Consolidated Grove–Montopolis";
-      document.getElementById("table-context").textContent = `${scenLbl} • ${modeLbl} • ${state.year} Base`;
+      const modeLbl = state.mode === "rail" ? "Rail projection (1.35x / 2.5x AUS)" : "Bus blend (1x)";
+      const scenLbl = state.scen === "sep" ? "Separate Grove & Montopolis" : "Consolidated Grove-Montopolis";
+      document.getElementById("table-meta").textContent = `${scenLbl}, ${modeLbl}, ${state.year}`;
 
       const sums = [0, 0, 0, 0, 0];
       let html = "";
@@ -1187,22 +1064,22 @@
         r.forEach((v, k) => sums[k] += v);
         const tot = totals[i];
         const pct = sumTotal > 0 ? ((tot / sumTotal) * 100).toFixed(1) : "0.0";
-        html += `<tr class="${st.focus ? "highlight-row" : ""}">
+        html += `<tr class="${st.focus ? "focus-row" : ""}">
           <td>${i + 1}</td>
           <td>${st.full}</td>
           <td>${st.zone}</td>
-          <td class="num">${r[0] ? r[0].toLocaleString() : "—"}</td>
-          <td class="num">${r[1] ? r[1].toLocaleString() : "—"}</td>
-          <td class="num">${r[2] ? r[2].toLocaleString() : "—"}</td>
-          <td class="num">${r[3] ? r[3].toLocaleString() : "—"}</td>
-          <td class="num">${r[4] ? r[4].toLocaleString() : "—"}</td>
+          <td class="num">${r[0] ? r[0].toLocaleString() : "-"}</td>
+          <td class="num">${r[1] ? r[1].toLocaleString() : "-"}</td>
+          <td class="num">${r[2] ? r[2].toLocaleString() : "-"}</td>
+          <td class="num">${r[3] ? r[3].toLocaleString() : "-"}</td>
+          <td class="num">${r[4] ? r[4].toLocaleString() : "-"}</td>
           <td class="num"><strong>${tot.toLocaleString()}</strong></td>
           <td class="num">${pct}%</td>
         </tr>`;
       });
       html += `<tr class="total-row">
         <td></td>
-        <td>Corridor Total (${stations.length} stations)</td>
+        <td>Total (${stations.length} stations)</td>
         <td></td>
         <td class="num">${sums[0].toLocaleString()}</td>
         <td class="num">${sums[1].toLocaleString()}</td>
