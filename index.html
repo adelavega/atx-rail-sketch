@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Austin Light Rail: North Lamar to Riverside &amp; Airport</title>
+  <title>Austin Light Rail: North Lamar, Riverside, Airport &amp; SoCo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,9 +28,9 @@
       --c-ut: #c2410c;
       --tt-shadow: 0 8px 24px rgba(24, 24, 27, 0.12);
 
-      --text-heading: 1.0625rem; /* 17px */
-      --text-body: 0.9375rem;    /* 15px */
-      --text-sm: 0.8125rem;      /* 13px */
+      --text-heading: 1.0625rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
     }
 
     html[data-theme="dark"] {
@@ -64,7 +64,7 @@
     }
 
     .page {
-      max-width: 1060px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 28px 24px 56px;
     }
@@ -80,11 +80,11 @@
       border-bottom: 1px solid var(--rule);
     }
     .masthead-copy {
-      max-width: 72ch;
+      max-width: 82ch;
     }
     h1 {
       margin: 0;
-      font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+      font-size: clamp(1.3rem, 2.15vw, 1.68rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.2;
@@ -195,7 +195,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 6px 16px;
+      gap: 6px 12px;
       font-size: var(--text-sm);
       color: var(--muted);
     }
@@ -224,6 +224,9 @@
     }
     .station-col:hover .hover-band { opacity: 0.08; }
     .station-col.pinned .hover-band { opacity: 0.14; }
+    .branch-track {
+      transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), stroke-width 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     /* Tooltip */
     .tooltip {
@@ -343,7 +346,6 @@
     }
     .text-link:hover { text-decoration: underline; }
 
-    /* Scenario Callout (flat tinted strip, no nested box) */
     .gm-summary {
       padding: 14px 16px;
       background: var(--surface);
@@ -438,13 +440,14 @@
     @media (max-width: 780px) {
       .brief { grid-template-columns: 1fr; gap: 18px; }
     }
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .chart-stage {
         overflow-x: auto;
+        overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         padding-bottom: 8px;
       }
-      .chart-svg { min-width: 740px; }
+      .chart-svg { min-width: 820px; }
     }
     @media (max-width: 600px) {
       .page { padding: 18px 14px 36px; }
@@ -461,8 +464,8 @@
   <div class="page">
     <header class="masthead">
       <div class="masthead-copy">
-        <h1>Austin Light Rail: North Lamar to Riverside &amp; Airport</h1>
-        <p class="dek">Weekday station boardings estimated from CapMetro bus data. Exploratory sketch, not a professional transit forecast.</p>
+        <h1>Austin Light Rail: North Lamar, Riverside, Airport &amp; SoCo</h1>
+        <p class="dek">Weekday station boardings estimated from CapMetro bus data, splitting at Waterfront into East Riverside/Airport and South Congress branches. Exploratory sketch, not a professional transit forecast.</p>
       </div>
       <div class="nav-bar">
         <nav class="tabs" role="tablist" aria-label="Sections">
@@ -478,8 +481,8 @@
       <div class="toolbar">
         <div class="controls">
           <div class="seg" role="group" aria-label="Grove and Montopolis station configuration">
-            <button class="scen-btn" data-scen="sep" type="button">Grove &amp; Montopolis (18)</button>
-            <button class="scen-btn" data-scen="con" type="button">Grove-Montopolis (17)</button>
+            <button class="scen-btn" data-scen="sep" type="button">Grove &amp; Montopolis (20)</button>
+            <button class="scen-btn" data-scen="con" type="button">Grove-Montopolis (19)</button>
           </div>
           <div class="seg" role="group" aria-label="Projection scale">
             <button class="mode-btn" data-mode="rail" type="button">Rail projection</button>
@@ -491,13 +494,13 @@
           </div>
         </div>
         <div class="summary-inline">
-          <span id="summary-total" class="summary-total">20,261</span>
+          <span id="summary-total" class="summary-total">22,271</span>
           <span id="summary-sub">weekday boardings</span>
         </div>
       </div>
 
       <div id="chart-wrap" class="chart-stage">
-        <svg id="chart-svg" class="chart-svg" viewBox="0 0 1000 315" role="img" aria-label="Projected weekday boardings by station from North Lamar Transit Center to AUS Airport"></svg>
+        <svg id="chart-svg" class="chart-svg" viewBox="0 0 1040 352" role="img" aria-label="Projected weekday boardings by station with visual branch split at Waterfront to East Riverside/Airport and South Congress"></svg>
 
         <div id="tooltip" class="tooltip">
           <div class="tt-head">
@@ -527,12 +530,12 @@
       <section class="brief">
         <div>
           <h2>How this is estimated</h2>
-          <p>Bus stops within 0.35 miles of the alignment are assigned to their nearest light rail station with walk-distance decay (e<sup>-0.85d</sup>), weighted by each route's share of corridor travel across Routes 801, 20, 1, parallel buses, Red Line transfers, and UT East Riverside shuttles.</p>
+          <p>Bus stops within 0.35 miles of the alignment map to their nearest rail station with walk-distance decay (e<sup>-0.85d</sup>), weighted by each route's share of corridor travel across Routes 801, 20, 1, parallel feeders, Red Line transfers, and UT East Riverside shuttles. At Waterfront, the shared trunk forks into the East Riverside/Airport branch and the South Congress branch (SoCo and Oltorf).</p>
           <p><strong>Bus blend</strong> shows pure captured bus boardings. <strong>Rail projection</strong> applies an illustrative 1.35x corridor rail uplift and 2.5x at AUS Airport. <button id="open-method" class="text-link" type="button">Full method and station table &rarr;</button></p>
         </div>
         <div class="gm-summary">
           <h2>Grove-Montopolis consolidation</h2>
-          <p id="gm-callout">Grove and Montopolis sit 0.31 miles apart. Combining them into one station just east of Grove Blvd retains <strong>92%</strong> of their combined boardings (942 vs. 1,025, or -0.4% corridor-wide).</p>
+          <p id="gm-callout">Grove and Montopolis sit 0.31 miles apart. One station just east of Grove Blvd retains <strong>92%</strong> of their combined boardings (942 vs. 1,025, or -0.4% system-wide).</p>
         </div>
       </section>
     </main>
@@ -543,9 +546,9 @@
         <h2>Consolidation method</h2>
         <ul class="method-list">
           <li><strong>Source data:</strong> Public CapMetro Automatic Passenger Counter (APC) weekday stop-level boardings for 2019 (pre-COVID full year) and Jan to Jun 2022 (latest public release). Months with mid-month booking changes are averaged rather than summed.</li>
-          <li><strong>Stop-to-station mapping:</strong> Stops within 0.35 mi of the rail spine (0.65 mi for UT East Riverside shuttles, plus direct mapping for airport stops) map to the closest rail station, discounted by walk distance via exp(-0.85 * miles) up to 0.65 mi.</li>
-          <li><strong>Terminus and downtown adjustments:</strong> At North Lamar TC, 45% of southbound Route 801 riders boarding north of NLTC are counted as transfers. Downtown, 22% of Congress boardings shift east to Cesar Chavez to reflect walk access from East Downtown and Rainey St.</li>
-          <li><strong>Rail multiplier:</strong> Rail projection scales bus boardings by 1.35x along the corridor and 2.5x at AUS Airport.</li>
+          <li><strong>Stop-to-station mapping:</strong> Stops within 0.35 mi of each alignment branch (0.65 mi for UT East Riverside shuttles, plus direct mapping for airport stops) map to the closest rail station, discounted by walk distance via exp(-0.85 * miles) up to 0.65 mi.</li>
+          <li><strong>Terminus and downtown adjustments:</strong> At North Lamar TC (north terminus) and Oltorf (South Congress terminus), 45% of inbound Route 801 riders boarding beyond the terminus are modeled as bus-to-rail transfers. Downtown, 22% of Congress boardings shift east to Cesar Chavez to reflect walk access from East Downtown and Rainey St.</li>
+          <li><strong>Rail multiplier:</strong> Rail projection scales bus boardings by 1.35x along both branches and 2.5x at AUS Airport.</li>
         </ul>
       </div>
 
@@ -564,9 +567,9 @@
             <tbody>
               <tr>
                 <td><strong>Route 801</strong></td>
-                <td>NLTC to Waterfront (+ north transfers)</td>
-                <td class="num">85% / 45%</td>
-                <td>Remaining ~15% continue down South Congress; 45% of north-of-NLTC SB riders transfer at NLTC.</td>
+                <td>NLTC to Waterfront, plus SoCo &amp; Oltorf</td>
+                <td class="num">85% to 90%</td>
+                <td>Plus 45% of north-of-NLTC SB riders transferring at NLTC and 45% of south-of-Oltorf NB riders transferring at Oltorf.</td>
               </tr>
               <tr>
                 <td><strong>Route 20</strong></td>
@@ -576,7 +579,7 @@
               </tr>
               <tr>
                 <td><strong>Route 1</strong></td>
-                <td>NLTC to Waterfront</td>
+                <td>NLTC to Waterfront, plus SoCo &amp; Oltorf</td>
                 <td class="num">75%</td>
                 <td>Local parallel stops consolidated via walk-distance decay.</td>
               </tr>
@@ -600,9 +603,9 @@
               </tr>
               <tr>
                 <td><strong>Red Line (550) &amp; feeders</strong> (300, 310, 311, 350, 383, 323)</td>
-                <td>NLTC, Crestview, Cesar Chavez, Riverside hubs</td>
+                <td>NLTC, Crestview, Cesar Chavez, Riverside, Oltorf</td>
                 <td class="num">25% to 30%</td>
-                <td>Transfer share at major rail and crosstown bus intersections.</td>
+                <td>Transfer share at major rail and crosstown bus intersections (including Route 300 at Oltorf).</td>
               </tr>
             </tbody>
           </table>
@@ -622,7 +625,7 @@
                 <th class="num">Separate sum</th>
                 <th class="num">Consolidated</th>
                 <th class="num">Retained</th>
-                <th class="num">Line delta</th>
+                <th class="num">System delta</th>
               </tr>
             </thead>
             <tbody>
@@ -633,7 +636,7 @@
                 <td class="num">1,025</td>
                 <td class="num"><strong>942</strong></td>
                 <td class="num">91.9%</td>
-                <td class="num">-82 (-0.4%)</td>
+                <td class="num">-83 (-0.4%)</td>
               </tr>
               <tr>
                 <td>2019 bus blend</td>
@@ -651,7 +654,7 @@
                 <td class="num">687</td>
                 <td class="num"><strong>633</strong></td>
                 <td class="num">92.1%</td>
-                <td class="num">-54 (-0.5%)</td>
+                <td class="num">-54 (-0.4%)</td>
               </tr>
               <tr>
                 <td>2022 bus blend</td>
@@ -678,7 +681,7 @@
               <tr>
                 <th>#</th>
                 <th>Station</th>
-                <th>Segment</th>
+                <th>Branch / segment</th>
                 <th class="num">801</th>
                 <th class="num">20</th>
                 <th class="num">1</th>
@@ -695,7 +698,7 @@
 
       <div class="method-section">
         <h2>Limitations</h2>
-        <p>This is an informal, exploratory estimate created without a travel-demand model, origin-destination matrix, or future land-use forecast. It relies on 2019 and Jan to Jun 2022 public bus counts and excludes the South Congress (SoCo / Oltorf) branch.</p>
+        <p>This is an informal, exploratory estimate created without a travel-demand model, origin-destination matrix, or future land-use forecast. It relies on 2019 and Jan to Jun 2022 public bus counts and models northern and southern terminus transfers with a flat 45% assumption.</p>
       </div>
     </section>
 
@@ -706,38 +709,41 @@
   </div>
 
   <script>
+    // branch: "trunk" (0..11, Waterfront is junction at idx 11), "east" (Riverside & Airport), "soco" (South Congress)
     const STATIONS_SEP = [
-      { full: "North Lamar TC", short: "North Lamar TC", zone: "North ext." },
-      { full: "Crestview", short: "Crestview", zone: "North ext." },
-      { full: "Koenig / Brentwood", short: "Koenig", zone: "North ext." },
-      { full: "Triangle", short: "Triangle", zone: "North ext." },
-      { full: "38th Street", short: "38th St", zone: "UT / Central" },
-      { full: "29th Street", short: "29th St", zone: "UT / Central" },
-      { full: "UT / West Mall", short: "UT West Mall", zone: "UT / Central" },
-      { full: "15th Street", short: "15th St", zone: "Downtown" },
-      { full: "Wooldridge Square", short: "Wooldridge Sq", zone: "Downtown" },
-      { full: "Congress", short: "Congress", zone: "Downtown" },
-      { full: "Cesar Chavez", short: "Cesar Chavez", zone: "Downtown" },
-      { full: "Waterfront", short: "Waterfront", zone: "East Riverside" },
-      { full: "Lakeshore", short: "Lakeshore", zone: "East Riverside" },
-      { full: "Pleasant Valley", short: "Pleasant Valley", zone: "East Riverside" },
-      { full: "Grove", short: "Grove", zone: "East Riverside", focus: true },
-      { full: "Montopolis", short: "Montopolis", zone: "East Riverside", focus: true },
-      { full: "Yellow Jacket", short: "Yellow Jacket", zone: "East Riverside" },
-      { full: "AUS Airport", short: "AUS Airport", zone: "Airport", airport: true }
+      { full: "North Lamar TC", short: "North Lamar TC", zone: "North ext.", branch: "trunk" },
+      { full: "Crestview", short: "Crestview", zone: "North ext.", branch: "trunk" },
+      { full: "Koenig / Brentwood", short: "Koenig", zone: "North ext.", branch: "trunk" },
+      { full: "Triangle", short: "Triangle", zone: "North ext.", branch: "trunk" },
+      { full: "38th Street", short: "38th St", zone: "UT / Central", branch: "trunk" },
+      { full: "29th Street", short: "29th St", zone: "UT / Central", branch: "trunk" },
+      { full: "UT / West Mall", short: "UT West Mall", zone: "UT / Central", branch: "trunk" },
+      { full: "15th Street", short: "15th St", zone: "Downtown", branch: "trunk" },
+      { full: "Wooldridge Square", short: "Wooldridge Sq", zone: "Downtown", branch: "trunk" },
+      { full: "Congress", short: "Congress", zone: "Downtown", branch: "trunk" },
+      { full: "Cesar Chavez", short: "Cesar Chavez", zone: "Downtown", branch: "trunk" },
+      { full: "Waterfront (Junction)", short: "Waterfront", zone: "Downtown", branch: "trunk", junction: true },
+      { full: "Lakeshore", short: "Lakeshore", zone: "East Riverside & Airport", branch: "east" },
+      { full: "Pleasant Valley", short: "Pleasant Valley", zone: "East Riverside & Airport", branch: "east" },
+      { full: "Grove", short: "Grove", zone: "East Riverside & Airport", branch: "east", focus: true },
+      { full: "Montopolis", short: "Montopolis", zone: "East Riverside & Airport", branch: "east", focus: true },
+      { full: "Yellow Jacket", short: "Yellow Jacket", zone: "East Riverside & Airport", branch: "east" },
+      { full: "AUS Airport", short: "AUS Airport", zone: "East Riverside & Airport", branch: "east", airport: true },
+      { full: "SoCo", short: "SoCo", zone: "South Congress", branch: "soco" },
+      { full: "Oltorf", short: "Oltorf", zone: "South Congress", branch: "soco", terminus: true }
     ];
 
     const STATIONS_CON = [
       ...STATIONS_SEP.slice(0, 14),
-      { full: "Grove-Montopolis (East of Grove)", short: "Grove-Mont.", zone: "East Riverside", focus: true },
+      { full: "Grove-Montopolis (East of Grove)", short: "Grove-Mont.", zone: "East Riverside & Airport", branch: "east", focus: true },
       ...STATIONS_SEP.slice(16)
     ];
 
     const BUS_DATA = {
-      sep_2019: [[1393,0,152,204,0],[298,0,121,259,0],[223,0,113,0,0],[377,0,90,0,0],[192,0,74,108,0],[404,48,96,203,0],[700,510,124,287,852],[243,123,48,112,0],[408,220,85,325,0],[625,477,118,564,0],[176,134,33,349,0],[167,176,41,105,0],[0,230,0,193,0],[0,780,0,309,602],[0,199,0,204,0],[0,233,0,123,0],[0,126,0,54,0],[0,323,0,0,0]],
-      con_2019: [[1393,0,152,204,0],[298,0,121,259,0],[223,0,113,0,0],[377,0,90,0,0],[192,0,74,108,0],[404,48,96,203,0],[700,510,124,287,852],[243,123,48,112,0],[408,220,85,325,0],[625,477,118,564,0],[176,134,33,349,0],[167,176,41,105,0],[0,230,0,193,0],[0,780,0,309,602],[0,389,0,309,0],[0,126,0,54,0],[0,323,0,0,0]],
-      sep_2022: [[838,0,132,159,0],[145,0,84,139,0],[96,0,66,0,0],[143,0,67,0,0],[67,0,45,60,0],[151,0,68,101,0],[286,302,91,143,327],[83,67,30,50,0],[136,120,57,169,0],[290,279,88,346,0],[82,79,25,151,0],[72,130,31,78,0],[0,136,0,126,0],[0,456,0,203,182],[0,150,0,128,0],[0,149,0,82,0],[0,94,0,46,0],[0,272,0,0,0]],
-      con_2022: [[838,0,132,159,0],[145,0,84,139,0],[96,0,66,0,0],[143,0,67,0,0],[67,0,45,60,0],[151,0,68,101,0],[286,302,91,143,327],[83,67,30,50,0],[136,120,57,169,0],[290,279,88,346,0],[82,79,25,151,0],[72,130,31,78,0],[0,136,0,126,0],[0,456,0,203,182],[0,271,0,198,0],[0,94,0,46,0],[0,272,0,0,0]]
+      sep_2019: [[1393,0,152,204,0],[298,0,121,259,0],[223,0,113,0,0],[377,0,90,0,0],[192,0,74,108,0],[404,48,96,203,0],[700,510,124,287,852],[243,123,48,112,0],[408,220,85,325,0],[625,477,118,564,0],[176,134,33,349,0],[167,176,41,105,0],[0,230,0,193,0],[0,780,0,309,602],[0,199,0,204,0],[0,233,0,123,0],[0,126,0,54,0],[0,323,0,0,0],[154,0,44,0,0],[1049,0,130,110,0]],
+      con_2019: [[1393,0,152,204,0],[298,0,121,259,0],[223,0,113,0,0],[377,0,90,0,0],[192,0,74,108,0],[404,48,96,203,0],[700,510,124,287,852],[243,123,48,112,0],[408,220,85,325,0],[625,477,118,564,0],[176,134,33,349,0],[167,176,41,105,0],[0,230,0,193,0],[0,780,0,309,602],[0,389,0,309,0],[0,126,0,54,0],[0,323,0,0,0],[154,0,44,0,0],[1049,0,130,110,0]],
+      sep_2022: [[838,0,132,159,0],[145,0,84,139,0],[96,0,66,0,0],[143,0,67,0,0],[67,0,45,60,0],[151,0,68,101,0],[286,302,91,143,327],[83,67,30,50,0],[136,120,57,169,0],[290,279,88,346,0],[82,79,25,151,0],[72,130,31,78,0],[0,136,0,126,0],[0,456,0,203,182],[0,150,0,128,0],[0,149,0,82,0],[0,94,0,46,0],[0,272,0,0,0],[63,0,29,0,0],[607,0,95,63,0]],
+      con_2022: [[838,0,132,159,0],[145,0,84,139,0],[96,0,66,0,0],[143,0,67,0,0],[67,0,45,60,0],[151,0,68,101,0],[286,302,91,143,327],[83,67,30,50,0],[136,120,57,169,0],[290,279,88,346,0],[82,79,25,151,0],[72,130,31,78,0],[0,136,0,126,0],[0,456,0,203,182],[0,271,0,198,0],[0,94,0,46,0],[0,272,0,0,0],[63,0,29,0,0],[607,0,95,63,0]]
     };
 
     const SERIES = [
@@ -782,8 +788,8 @@
     const tooltip = document.getElementById("tooltip");
     const detailStrip = document.getElementById("detail-strip");
 
-    const W = 1000, H = 315;
-    const M = { top: 26, right: 12, bottom: 92, left: 48 };
+    const W = 1040, H = 352;
+    const M = { top: 34, right: 14, bottom: 118, left: 48 };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
 
@@ -812,11 +818,31 @@
       return Math.ceil(val / step) * step;
     }
 
+    // Compute station X-positions with explicit visual gaps at the Waterfront fork and between branches
+    function computeLayout(stations) {
+      const n = stations.length;
+      const gapAfterTrunk = 24;
+      const gapBetweenBranches = 26;
+      const slotW = (plotW - gapAfterTrunk - gapBetweenBranches) / n;
+      const xs = [];
+      let curX = M.left;
+      stations.forEach((st, i) => {
+        if (i > 0 && stations[i - 1].branch === "trunk" && st.branch === "east") {
+          curX += gapAfterTrunk;
+        } else if (i > 0 && stations[i - 1].branch === "east" && st.branch === "soco") {
+          curX += gapBetweenBranches;
+        }
+        xs.push({ left: curX, cx: curX + slotW / 2, right: curX + slotW });
+        curX += slotW;
+      });
+      return { xs, slotW, barW: Math.min(30, Math.floor(slotW * 0.64)) };
+    }
+
     function computeZones(stations) {
       const zones = [];
       stations.forEach((s, i) => {
         if (!zones.length || zones[zones.length - 1].label !== s.zone) {
-          zones.push({ label: s.zone, start: i, end: i });
+          zones.push({ label: s.zone, branch: s.branch, start: i, end: i });
         } else {
           zones[zones.length - 1].end = i;
         }
@@ -830,6 +856,33 @@
       document.querySelectorAll(".year-btn").forEach(b => b.classList.toggle("active", b.dataset.year === state.year));
     }
 
+    function highlightBranch(branch) {
+      const eastEl = svg.querySelector("#track-east");
+      const socoEl = svg.querySelector("#track-soco");
+      if (!eastEl || !socoEl) return;
+      if (branch === "east") {
+        eastEl.setAttribute("opacity", "1");
+        eastEl.setAttribute("stroke-width", "3");
+        socoEl.setAttribute("opacity", "0.28");
+        socoEl.setAttribute("stroke-width", "1.8");
+      } else if (branch === "soco") {
+        socoEl.setAttribute("opacity", "1");
+        socoEl.setAttribute("stroke-width", "3");
+        eastEl.setAttribute("opacity", "0.28");
+        eastEl.setAttribute("stroke-width", "1.8");
+      } else if (branch === "junction") {
+        eastEl.setAttribute("opacity", "1");
+        eastEl.setAttribute("stroke-width", "2.8");
+        socoEl.setAttribute("opacity", "1");
+        socoEl.setAttribute("stroke-width", "2.8");
+      } else {
+        eastEl.setAttribute("opacity", "0.85");
+        eastEl.setAttribute("stroke-width", "2.2");
+        socoEl.setAttribute("opacity", "0.85");
+        socoEl.setAttribute("stroke-width", "2.2");
+      }
+    }
+
     function render() {
       updateButtons();
       const stations = state.scen === "sep" ? STATIONS_SEP : STATIONS_CON;
@@ -839,20 +892,22 @@
 
       const sepRows = getScaledRows("sep");
       const conRows = getScaledRows("con");
+      const sepSum = sepRows.reduce((s, r) => s + r.reduce((a, b) => a + b, 0), 0);
+      const conSum = conRows.reduce((s, r) => s + r.reduce((a, b) => a + b, 0), 0);
       const gVal = sepRows[14].reduce((a, b) => a + b, 0);
       const mVal = sepRows[15].reduce((a, b) => a + b, 0);
       const gmVal = conRows[14].reduce((a, b) => a + b, 0);
       const gmRet = ((gmVal / (gVal + mVal)) * 100).toFixed(0);
-      const delta = gmVal - (gVal + mVal);
-      const pctCorr = ((delta / sepRows.reduce((s, r) => s + r.reduce((a, b) => a + b, 0), 0)) * 100).toFixed(1);
+      const sysDelta = conSum - sepSum;
+      const pctCorr = ((sysDelta / sepSum) * 100).toFixed(1);
 
       document.getElementById("summary-total").textContent = sumTotal.toLocaleString();
       document.getElementById("summary-sub").textContent = state.scen === "sep"
         ? `weekday boardings (${state.year})`
-        : `weekday boardings (${delta}/day vs. separate)`;
+        : `weekday boardings (${sysDelta}/day vs. separate)`;
 
       document.getElementById("gm-callout").innerHTML =
-        `Grove and Montopolis sit 0.31 miles apart. One station just east of Grove Blvd retains <strong>${gmRet}%</strong> of their combined boardings (${gmVal.toLocaleString()} vs. ${(gVal + mVal).toLocaleString()}, or ${pctCorr}% corridor-wide).`;
+        `Grove and Montopolis sit 0.31 miles apart. One station just east of Grove Blvd retains <strong>${gmRet}%</strong> of their combined boardings (${gmVal.toLocaleString()} vs. ${(gVal + mVal).toLocaleString()}, or ${pctCorr}% system-wide).`;
 
       const maxBoth = Math.max(
         ...sepRows.map(r => r.reduce((a, b) => a + b, 0)),
@@ -861,51 +916,21 @@
       const yMax = niceMax(maxBoth);
       const yScale = v => M.top + plotH - (v / yMax) * plotH;
 
-      const n = stations.length;
-      const slotW = plotW / n;
-      const barW = Math.min(34, Math.floor(slotW * 0.62));
+      const { xs, slotW, barW } = computeLayout(stations);
       const spineY = M.top + plotH;
+      const trackY = spineY + 11;
+      const forkY = spineY + 25;
+      const labelY = spineY + 38;
+
+      const juncIdx = stations.findIndex(s => s.junction);
+      const eastStart = stations.findIndex(s => s.branch === "east");
+      const eastEnd = stations.map(s => s.branch).lastIndexOf("east");
+      const socoStart = stations.findIndex(s => s.branch === "soco");
+      const socoEnd = stations.length - 1;
 
       svg.innerHTML = "";
 
-      // Corridor zone labels & subtle vertical dividers
-      const zones = computeZones(stations);
-      zones.forEach((z, zi) => {
-        const x1 = M.left + z.start * slotW;
-        const x2 = M.left + (z.end + 1) * slotW;
-        if (zi > 0) {
-          svg.appendChild(svgEl("line", {
-            x1, x2: x1, y1: M.top - 4, y2: spineY,
-            stroke: "var(--rule)", "stroke-width": "1"
-          }));
-        }
-        const lbl = svgEl("text", {
-          x: (x1 + x2) / 2, y: M.top - 10,
-          "text-anchor": "middle",
-          fill: "var(--muted)",
-          "font-size": "12",
-          "font-weight": "500"
-        });
-        lbl.textContent = z.label;
-        svg.appendChild(lbl);
-      });
-
-      // Highlight bracket on Grove / Montopolis
-      const focusIdxs = stations.map((s, i) => s.focus ? i : -1).filter(i => i >= 0);
-      if (focusIdxs.length) {
-        const fx1 = M.left + focusIdxs[0] * slotW + 2;
-        const fx2 = M.left + (focusIdxs[focusIdxs.length - 1] + 1) * slotW - 2;
-        svg.appendChild(svgEl("rect", {
-          x: fx1, y: M.top + 2, width: fx2 - fx1, height: plotH - 2,
-          rx: 4,
-          fill: "var(--accent-tint)",
-          stroke: "var(--accent-stroke)",
-          "stroke-width": "1.2",
-          "stroke-dasharray": "3,3"
-        }));
-      }
-
-      // Gridlines & Y ticks
+      // Horizontal Gridlines & Y ticks
       for (let t = 0; t <= 4; t++) {
         const v = Math.round((yMax / 4) * t);
         const y = yScale(v);
@@ -925,10 +950,113 @@
         svg.appendChild(lbl);
       }
 
-      // Station bars
+      // Top zone labels & branch accent rules
+      const zones = computeZones(stations);
+      zones.forEach((z, zi) => {
+        const x1 = xs[z.start].left;
+        const x2 = xs[z.end].right;
+        if (zi > 0 && z.branch === "trunk") {
+          svg.appendChild(svgEl("line", {
+            x1, x2: x1, y1: M.top - 4, y2: spineY,
+            stroke: "var(--rule)", "stroke-width": "1"
+          }));
+        }
+        if (z.branch === "east" || z.branch === "soco") {
+          const color = z.branch === "east" ? "var(--c-20)" : "var(--c-801)";
+          svg.appendChild(svgEl("line", {
+            x1: x1 + 2, x2: x2 - 2, y1: M.top - 4, y2: M.top - 4,
+            stroke: color, "stroke-width": "2.2", "stroke-linecap": "round"
+          }));
+        }
+        const lbl = svgEl("text", {
+          x: (x1 + x2) / 2, y: M.top - 12,
+          "text-anchor": "middle",
+          fill: z.branch === "east" ? "var(--c-20)" : z.branch === "soco" ? "var(--c-801)" : "var(--muted)",
+          "font-size": "12",
+          "font-weight": z.branch === "trunk" ? "500" : "600"
+        });
+        lbl.textContent = z.label;
+        svg.appendChild(lbl);
+      });
+
+      // Vertical branch split dividers in the gaps
+      const splitX = (xs[juncIdx].right + xs[eastStart].left) / 2;
+      svg.appendChild(svgEl("line", {
+        x1: splitX, x2: splitX, y1: M.top - 6, y2: spineY,
+        stroke: "var(--rule-strong)", "stroke-width": "1.2", "stroke-dasharray": "4,3"
+      }));
+      const splitLbl = svgEl("text", {
+        x: splitX, y: M.top - 12,
+        "text-anchor": "middle",
+        fill: "var(--muted)",
+        "font-size": "11",
+        "font-weight": "600"
+      });
+      splitLbl.textContent = "Split";
+      svg.appendChild(splitLbl);
+
+      const branchGapX = (xs[eastEnd].right + xs[socoStart].left) / 2;
+      svg.appendChild(svgEl("line", {
+        x1: branchGapX, x2: branchGapX, y1: M.top - 6, y2: spineY,
+        stroke: "var(--rule)", "stroke-width": "1", "stroke-dasharray": "3,3"
+      }));
+
+      // Highlight bracket on Grove / Montopolis
+      const focusIdxs = stations.map((s, i) => s.focus ? i : -1).filter(i => i >= 0);
+      if (focusIdxs.length) {
+        const fx1 = xs[focusIdxs[0]].left + 2;
+        const fx2 = xs[focusIdxs[focusIdxs.length - 1]].right - 2;
+        svg.appendChild(svgEl("rect", {
+          x: fx1, y: M.top + 2, width: fx2 - fx1, height: plotH - 2,
+          rx: 4,
+          fill: "var(--accent-tint)",
+          stroke: "var(--accent-stroke)",
+          "stroke-width": "1.2",
+          "stroke-dasharray": "3,3"
+        }));
+      }
+
+      // Transit-map Y-fork schematic track strip below baseline
+      // 1. Shared trunk line: North Lamar TC -> Waterfront
+      svg.appendChild(svgEl("line", {
+        x1: xs[0].cx, y1: trackY, x2: xs[juncIdx].cx, y2: trackY,
+        stroke: "var(--ink)", "stroke-width": "2.2", opacity: "0.7"
+      }));
+
+      // 2. East Riverside & Airport branch track: Waterfront -> AUS Airport
+      svg.appendChild(svgEl("line", {
+        id: "track-east",
+        class: "branch-track",
+        x1: xs[juncIdx].cx, y1: trackY, x2: xs[eastEnd].cx, y2: trackY,
+        stroke: "var(--c-20)", "stroke-width": "2.2", opacity: "0.85"
+      }));
+
+      // 3. South Congress fork track: sweeps smoothly down from Waterfront, beneath East branch, up into SoCo -> Oltorf
+      const wx = xs[juncIdx].cx;
+      const sx = xs[socoStart].cx;
+      const ox = xs[socoEnd].cx;
+      const forkPathD = [
+        `M ${wx} ${trackY}`,
+        `C ${wx + 12} ${trackY}, ${wx + 10} ${forkY}, ${wx + 24} ${forkY}`,
+        `L ${sx - 24} ${forkY}`,
+        `C ${sx - 10} ${forkY}, ${sx - 12} ${trackY}, ${sx} ${trackY}`,
+        `L ${ox} ${trackY}`
+      ].join(" ");
+      svg.appendChild(svgEl("path", {
+        id: "track-soco",
+        class: "branch-track",
+        d: forkPathD,
+        fill: "none",
+        stroke: "var(--c-801)",
+        "stroke-width": "2.2",
+        opacity: "0.85",
+        "stroke-linecap": "round"
+      }));
+
+      // Station Columns, Bars, Track Nodes & Labels
       rows.forEach((row, i) => {
         const st = stations[i];
-        const cx = M.left + i * slotW + slotW / 2;
+        const { left, cx } = xs[i];
         const bx = cx - barW / 2;
         const tot = totals[i];
 
@@ -936,7 +1064,7 @@
 
         g.appendChild(svgEl("rect", {
           class: "hover-band",
-          x: M.left + i * slotW, y: M.top, width: slotW, height: plotH,
+          x: left, y: M.top, width: slotW, height: plotH,
           fill: "var(--ink)", opacity: "0"
         }));
 
@@ -953,7 +1081,8 @@
           }));
         });
 
-        if (st.focus || st.airport) {
+        // Value callouts on key highlights: Grove/Montopolis, AUS Airport, and Oltorf
+        if (st.focus || st.airport || st.terminus) {
           const vTxt = svgEl("text", {
             x: cx, y: Math.max(M.top + 14, curY - 7),
             "text-anchor": "middle",
@@ -965,24 +1094,48 @@
           g.appendChild(vTxt);
         }
 
+        // Schematic track node
+        if (st.junction) {
+          g.appendChild(svgEl("circle", {
+            cx, cy: trackY, r: 5.5,
+            fill: "var(--bg)", stroke: "var(--ink)", "stroke-width": "2.2"
+          }));
+          g.appendChild(svgEl("circle", {
+            cx, cy: trackY, r: 2.2,
+            fill: "var(--ink)"
+          }));
+        } else {
+          const nodeColor = st.branch === "east" ? "var(--c-20)" : st.branch === "soco" ? "var(--c-801)" : "var(--ink)";
+          g.appendChild(svgEl("circle", {
+            cx, cy: trackY, r: (st.focus || st.airport || st.terminus || i === 0) ? 3.5 : 2.6,
+            fill: "var(--bg)", stroke: nodeColor, "stroke-width": "2"
+          }));
+        }
+
+        // Angled station name cleanly below the fork strip
         const txt = svgEl("text", {
-          transform: `translate(${cx + 4}, ${spineY + 12}) rotate(-42)`,
+          transform: `translate(${cx + 4}, ${labelY}) rotate(-42)`,
           "text-anchor": "end",
-          fill: (st.focus || state.pinned === i) ? "var(--accent)" : "var(--muted)",
+          fill: (st.focus || state.pinned === i) ? "var(--accent)" : st.junction ? "var(--ink)" : "var(--muted)",
           "font-size": "12",
-          "font-weight": (st.focus || state.pinned === i || st.airport || i === 0) ? "600" : "400"
+          "font-weight": (st.focus || state.pinned === i || st.junction || st.airport || st.terminus || i === 0) ? "600" : "400"
         });
         txt.textContent = st.short;
         g.appendChild(txt);
 
+        // Hit target
         const hit = svgEl("rect", {
-          x: M.left + i * slotW, y: M.top, width: slotW, height: plotH + M.bottom,
+          x: left, y: M.top, width: slotW, height: plotH + M.bottom,
           fill: "transparent"
         });
-        hit.addEventListener("mouseenter", e => showTooltip(i, e, stations, rows, sumTotal));
+        hit.addEventListener("mouseenter", e => {
+          showTooltip(i, e, stations, rows, sumTotal);
+          highlightBranch(st.junction ? "junction" : st.branch === "trunk" ? null : st.branch);
+        });
         hit.addEventListener("mousemove", e => moveTooltip(e));
         hit.addEventListener("mouseleave", () => {
           tooltip.classList.remove("show");
+          highlightBranch(null);
           updateDetailStrip(state.pinned, stations, rows);
         });
         hit.addEventListener("click", () => {
@@ -1021,7 +1174,7 @@
 
       document.getElementById("tt-tot-lbl").textContent = state.mode === "rail" ? `Rail projection (${m}x)` : "Bus blend";
       document.getElementById("tt-tot").textContent = `${tot.toLocaleString()} / day`;
-      document.getElementById("tt-note").textContent = `${share}% of corridor (station ${i + 1} of ${stations.length})`;
+      document.getElementById("tt-note").textContent = `${share}% of system (${st.branch === "trunk" ? "shared trunk" : st.branch === "east" ? "East branch" : "SoCo branch"})`;
 
       tooltip.classList.add("show");
       moveTooltip(e);
@@ -1054,7 +1207,7 @@
     function renderDataTable(stations, rows, totals, sumTotal) {
       const tbody = document.getElementById("data-table-body");
       const modeLbl = state.mode === "rail" ? "Rail projection (1.35x / 2.5x AUS)" : "Bus blend (1x)";
-      const scenLbl = state.scen === "sep" ? "Separate Grove & Montopolis" : "Consolidated Grove-Montopolis";
+      const scenLbl = state.scen === "sep" ? "Grove & Montopolis (20)" : "Grove-Montopolis (19)";
       document.getElementById("table-meta").textContent = `${scenLbl}, ${modeLbl}, ${state.year}`;
 
       const sums = [0, 0, 0, 0, 0];
